@@ -1994,7 +1994,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        -96,
+        128,
         1440
       ],
       "retryOnFail": true,
@@ -2019,7 +2019,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        128,
+        576,
         1440
       ],
       "retryOnFail": true,
@@ -2041,7 +2041,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        352,
+        800,
         1440
       ]
     },
@@ -2057,7 +2057,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        576,
+        1024,
         1440
       ],
       "retryOnFail": true,
@@ -2079,7 +2079,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        800,
+        1248,
         1440
       ]
     },
@@ -2112,7 +2112,7 @@
       "type": "n8n-nodes-base.filter",
       "typeVersion": 2.3,
       "position": [
-        1248,
+        1696,
         1536
       ]
     },
@@ -2145,7 +2145,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        1472,
+        1920,
         1536
       ],
       "credentials": {
@@ -2180,7 +2180,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        1024,
+        1472,
         1344
       ],
       "retryOnFail": true,
@@ -2206,7 +2206,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        1248,
+        1696,
         1344
       ],
       "retryOnFail": true,
@@ -2228,19 +2228,11 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1024,
+        1472,
         1536
       ]
     },
     {
-      "id": "e2a6c436-5e75-49b4-9acb-5b390d4d2956",
-      "name": "ActiveCutoff Terisi?",
-      "type": "n8n-nodes-base.filter",
-      "typeVersion": 2.3,
-      "position": [
-        -208,
-        1312
-      ],
       "parameters": {
         "conditions": {
           "options": {
@@ -2264,17 +2256,17 @@
           "combinator": "and"
         },
         "options": {}
-      }
-    },
-    {
-      "id": "a9bb6b0d-868f-4d77-9f13-37e51bc8e4a5",
-      "name": "File Telian Ada?",
+      },
+      "id": "e2a6c436-5e75-49b4-9acb-5b390d4d2956",
+      "name": "ActiveCutoff Terisi?",
       "type": "n8n-nodes-base.filter",
       "typeVersion": 2.3,
       "position": [
-        16,
-        1312
-      ],
+        -96,
+        1440
+      ]
+    },
+    {
       "parameters": {
         "conditions": {
           "options": {
@@ -2297,6 +2289,367 @@
           "combinator": "and"
         },
         "options": {}
+      },
+      "id": "a9bb6b0d-868f-4d77-9f13-37e51bc8e4a5",
+      "name": "File Telian Ada?",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        352,
+        1440
+      ]
+    },
+    {
+      "id": "c9f3ba0b-2914-42b8-882c-c3b93e5d7c50",
+      "name": "Read ActiveCutoff For Refresh",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -320,
+        1728
+      ],
+      "parameters": {
+        "url": "https://sheets.googleapis.com/v4/spreadsheets/1AgeSomcKgasweDkmWkodrPiJF7nxLpxgrYRh1BdYRIw/values/ActiveCutoff!A1:D1",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "jf4LEtBwHwtJwj37",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "1ff3a06b-3a5e-4208-aaaf-6d3c8c27f759",
+      "name": "Check Refresh Target",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -96,
+        1728
+      ],
+      "parameters": {
+        "jsCode": "function colToIndex(col) {\n  let idx = 0;\n  for (const ch of col.toUpperCase()) idx = idx * 26 + (ch.charCodeAt(0) - 64);\n  return idx - 1;\n}\nfunction indexToCol(idx) {\n  let n = idx + 1, s = '';\n  while (n > 0) { const r = (n - 1) % 26; s = String.fromCharCode(65 + r) + s; n = Math.floor((n - 1) / 26); }\n  return s;\n}\nconst row = ($json.values && $json.values[0]) || [];\nconst fileId = String(row[1] || '').trim();\nif (!fileId) return []; // B1 kosong -> tidak ada yang terjadi\n\nconst colE = String(row[3] || '').trim();\n// D1 hanya milik cutoff aktif kalau C1 == A1 (sudah ada personel upload di cutoff ini)\nconst sameCycle = colE !== '' && String(row[0] || '') === String(row[2] || '');\nconst colF = sameCycle ? indexToCol(colToIndex(colE) + 1) : '';\nconst colG = sameCycle ? indexToCol(colToIndex(colE) + 2) : '';\nreturn [{ json: { fileId, sameCycle, colE, colF, colG } }];"
+      }
+    },
+    {
+      "id": "9a709002-cbb8-42cf-a847-d7de76d111d1",
+      "name": "Read Refresh Flag",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        128,
+        1728
+      ],
+      "parameters": {
+        "url": "={{ 'https://sheets.googleapis.com/v4/spreadsheets/' + $json.fileId + '/values/' + encodeURIComponent('Alamat!O2') }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "jf4LEtBwHwtJwj37",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "ab319fa2-57db-41d7-be30-ce28d6d589e8",
+      "name": "Flag Refresh?",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        352,
+        1728
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "7c1e5a20-3b4d-4f6a-9e8b-2a1c0d9e8f71",
+              "leftValue": "={{ String(($json.values && $json.values[0] && $json.values[0][0]) || '').trim() }}",
+              "rightValue": "Refresh",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "90c4c5e6-2955-4d47-979f-b0486302e3f9",
+      "name": "Sudah Ada Upload?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        576,
+        1728
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "4b9d2e61-8a7c-4c3f-b1e0-5d6f7a8b9c02",
+              "leftValue": "={{ $('Check Refresh Target').first().json.sameCycle }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "28da3132-230d-49f6-a578-d422e1c9cbd6",
+      "name": "Read STOKOPNAME Barcodes For Refresh",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        800,
+        1632
+      ],
+      "parameters": {
+        "url": "https://sheets.googleapis.com/v4/spreadsheets/1Q2l5wwbHg2WoeXSXwJ1u6tkkvYV18FG95GCJo2G4z5U/values/STOKOPNAME!A3:A100000",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "jf4LEtBwHwtJwj37",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "99c49e65-949e-4872-a704-82ec59782697",
+      "name": "Read STOKOPNAME Akhir Block For Refresh",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1024,
+        1632
+      ],
+      "parameters": {
+        "url": "={{ 'https://sheets.googleapis.com/v4/spreadsheets/1Q2l5wwbHg2WoeXSXwJ1u6tkkvYV18FG95GCJo2G4z5U/values/STOKOPNAME!' + $('Check Refresh Target').first().json.colE + '3:' + $('Check Refresh Target').first().json.colG + '100000' }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "valueRenderOption",
+              "value": "FORMULA"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "jf4LEtBwHwtJwj37",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "cc8c6169-4f26-4eab-b2ac-ac06e47b5390",
+      "name": "Read Cutoff Alamat For Refresh",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1248,
+        1632
+      ],
+      "parameters": {
+        "url": "={{ 'https://sheets.googleapis.com/v4/spreadsheets/' + $('Check Refresh Target').first().json.fileId + '/values/' + encodeURIComponent('Alamat!B2:L100000') }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "jf4LEtBwHwtJwj37",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "00e995a7-acc5-464e-b594-50c58361df00",
+      "name": "Build Refresh Stok Akhir Values",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1472,
+        1632
+      ],
+      "parameters": {
+        "jsCode": "const t = $('Check Refresh Target').first().json;\nconst barcodes = $('Read STOKOPNAME Barcodes For Refresh').first().json.values || [];\nconst block = $('Read STOKOPNAME Akhir Block For Refresh').first().json.values || []; // [Akhir, Qty, Selisih], render FORMULA\nconst alamatRows = $json.values || []; // Alamat!B2:L100000\n\n// ponytail: angka teks diparse dengan format Indonesia (titik ribuan, koma desimal); stok diasumsikan bilangan bulat\nfunction num(v) {\n  if (typeof v === 'number') return v;\n  const s = String(v ?? '').replace(/\\s/g, '');\n  if (s === '') return null;\n  const n = Number(s.replace(/\\./g, '').replace(',', '.'));\n  return Number.isFinite(n) ? n : null;\n}\nconst isBlank = v => v === undefined || v === null || String(v).trim() === '';\n\nconst stokByBarcode = new Map();\nfor (const row of alamatRows) {\n  const barcode = row[0]; // B\n  if (isBlank(barcode)) continue;\n  stokByBarcode.set(String(barcode).trim(), row[8]); // J\n}\n\nconst data = [];\nbarcodes.forEach((row, i) => {\n  const r = i + 3;\n  const [akhir, qty, selisih] = block[i] || [];\n  if (isBlank(akhir)) return; // hanya baris yang sudah punya Akhir (personel sudah upload)\n  const key = String(row[0] ?? '').trim();\n  if (!stokByBarcode.has(key)) return;\n  const value = stokByBarcode.get(key);\n  if (value === undefined || value === null) return;\n  data.push({ range: 'STOKOPNAME!' + t.colE + r, values: [[value]] });\n\n  // Selisih yang sudah dibekukan (angka biasa, setelah Kirim) dihitung ulang tetap sebagai angka; rumus dibiarkan\n  if (!isBlank(selisih) && !String(selisih).startsWith('=')) {\n    const q = num(qty), a = num(value);\n    if (q !== null && a !== null) data.push({ range: 'STOKOPNAME!' + t.colG + r, values: [[q - a]] });\n  }\n});\n\nreturn [{ json: { data } }];"
+      }
+    },
+    {
+      "id": "266f60e7-69d7-48f2-a2dc-8426fb5d1ff4",
+      "name": "Ada Perubahan Stok Akhir?",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        1696,
+        1632
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "e3f1a2b4-6c5d-4e7f-8a9b-0c1d2e3f4a58",
+              "leftValue": "={{ ($json.data || []).length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "c3d0473f-643c-4e91-897f-fc9dba6fdddd",
+      "name": "Write Refresh Stok Akhir",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1920,
+        1632
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://sheets.googleapis.com/v4/spreadsheets/1Q2l5wwbHg2WoeXSXwJ1u6tkkvYV18FG95GCJo2G4z5U/values:batchUpdate",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ valueInputOption: 'USER_ENTERED', data: $json.data }) }}",
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "jf4LEtBwHwtJwj37",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "2300e8ee-abfb-4b61-ae4e-273becb44235",
+      "name": "Clear Refresh Flag",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1696,
+        1824
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://sheets.googleapis.com/v4/spreadsheets/' + $('Check Refresh Target').first().json.fileId + '/values/' + encodeURIComponent('Alamat!O2') + ':clear' }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "jf4LEtBwHwtJwj37",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "cf5e0cdb-6760-4b0e-bd7a-0e092b624c31",
+      "name": "Write Refresh Timestamp",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1920,
+        1824
+      ],
+      "parameters": {
+        "method": "PUT",
+        "url": "={{ 'https://sheets.googleapis.com/v4/spreadsheets/' + $('Check Refresh Target').first().json.fileId + '/values/' + encodeURIComponent('Alamat!O3') }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "valueInputOption",
+              "value": "RAW"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ (() => {\n  if (!$('Check Refresh Target').first().json.sameCycle) return JSON.stringify({ values: [[ 'Belum ada upload' ]] });\n  const parts = new Intl.DateTimeFormat('en-GB', {\n    timeZone: 'Asia/Makassar',\n    day: 'numeric', month: 'numeric', year: 'numeric',\n    hour: '2-digit', minute: '2-digit', hour12: false\n  }).formatToParts(new Date());\n  const get = type => parts.find(p => p.type === type).value;\n  return JSON.stringify({ values: [[ `${get('day')}/${get('month')}/${get('year')} ${get('hour')}:${get('minute')}` ]] });\n})() }}",
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "jf4LEtBwHwtJwj37",
+          "name": "Google Sheets account"
+        }
       }
     }
   ],
@@ -2317,6 +2670,11 @@
           },
           {
             "node": "Read Active Cutoff For Telian",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Read ActiveCutoff For Refresh",
             "type": "main",
             "index": 0
           }
@@ -3174,6 +3532,139 @@
           }
         ]
       ]
+    },
+    "Read ActiveCutoff For Refresh": {
+      "main": [
+        [
+          {
+            "node": "Check Refresh Target",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Refresh Target": {
+      "main": [
+        [
+          {
+            "node": "Read Refresh Flag",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Refresh Flag": {
+      "main": [
+        [
+          {
+            "node": "Flag Refresh?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Flag Refresh?": {
+      "main": [
+        [
+          {
+            "node": "Sudah Ada Upload?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sudah Ada Upload?": {
+      "main": [
+        [
+          {
+            "node": "Read STOKOPNAME Barcodes For Refresh",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Clear Refresh Flag",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read STOKOPNAME Barcodes For Refresh": {
+      "main": [
+        [
+          {
+            "node": "Read STOKOPNAME Akhir Block For Refresh",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read STOKOPNAME Akhir Block For Refresh": {
+      "main": [
+        [
+          {
+            "node": "Read Cutoff Alamat For Refresh",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Cutoff Alamat For Refresh": {
+      "main": [
+        [
+          {
+            "node": "Build Refresh Stok Akhir Values",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Refresh Stok Akhir Values": {
+      "main": [
+        [
+          {
+            "node": "Ada Perubahan Stok Akhir?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Clear Refresh Flag",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ada Perubahan Stok Akhir?": {
+      "main": [
+        [
+          {
+            "node": "Write Refresh Stok Akhir",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clear Refresh Flag": {
+      "main": [
+        [
+          {
+            "node": "Write Refresh Timestamp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": true,
@@ -3186,7 +3677,7 @@
     "callerPolicy": "workflowsFromSameOwner",
     "errorWorkflow": "kqzx1fd1JyikkFAX"
   },
-  "versionId": "51d89795-dc41-4d81-9b6c-ef24ded7ad28",
+  "versionId": "840f1fa1-e9fc-4d9c-8ba1-cfb1a25574d0",
   "meta": {
     "templateCredsSetupCompleted": true,
     "aiBuilderAssisted": true,
