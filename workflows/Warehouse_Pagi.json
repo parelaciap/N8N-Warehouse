@@ -11,7 +11,7 @@
       "typeVersion": 1.1,
       "position": [
         352,
-        336
+        320
       ]
     },
     {
@@ -38,7 +38,7 @@
       "typeVersion": 3,
       "position": [
         576,
-        336
+        320
       ],
       "executeOnce": true,
       "credentials": {
@@ -58,7 +58,7 @@
       "typeVersion": 2,
       "position": [
         800,
-        336
+        320
       ]
     },
     {
@@ -82,7 +82,7 @@
       "typeVersion": 3,
       "position": [
         1024,
-        336
+        320
       ],
       "retryOnFail": true,
       "credentials": {
@@ -102,7 +102,7 @@
       "typeVersion": 2,
       "position": [
         1472,
-        336
+        320
       ]
     },
     {
@@ -202,7 +202,7 @@
       "typeVersion": 2,
       "position": [
         3488,
-        288
+        272
       ],
       "id": "4cfbfec5-22ab-4009-bb2e-6fa19d1fae93",
       "name": "Log Anomalies"
@@ -292,7 +292,7 @@
       "typeVersion": 3,
       "position": [
         3040,
-        864
+        848
       ],
       "id": "7b463b4b-98fd-41a0-969b-183df4fddab9",
       "name": "Copy Cutoff Template",
@@ -334,7 +334,7 @@
       "typeVersion": 3,
       "position": [
         1248,
-        336
+        320
       ],
       "executeOnce": true,
       "credentials": {
@@ -394,7 +394,7 @@
       "typeVersion": 4.4,
       "position": [
         3488,
-        1008
+        864
       ],
       "id": "e40986dc-a106-4e7c-a7dd-781d82a792e3",
       "name": "Clear Rekap Harian",
@@ -432,7 +432,7 @@
       "typeVersion": 4.4,
       "position": [
         3712,
-        1008
+        864
       ],
       "id": "2e9c205a-4a14-4868-b395-a8515666702c",
       "name": "Write Rekap Harian",
@@ -476,7 +476,7 @@
       "typeVersion": 3,
       "position": [
         3936,
-        912
+        768
       ],
       "id": "bb1a4688-4d4f-4fcf-a13b-e19748f18527",
       "name": "Copy Template Pengambilan",
@@ -498,7 +498,7 @@
       "typeVersion": 4.4,
       "position": [
         4160,
-        912
+        768
       ],
       "id": "6d0d2ab2-0aa3-4a30-b1ce-d78a9b78d0a2",
       "name": "Read Cutoff Calc",
@@ -524,7 +524,7 @@
       "typeVersion": 4.4,
       "position": [
         4832,
-        912
+        768
       ],
       "id": "82cbbff8-e03b-43d0-8157-ddb3599e8b2e",
       "name": "Clear Pengambilan Calc",
@@ -562,7 +562,7 @@
       "typeVersion": 4.4,
       "position": [
         5056,
-        912
+        768
       ],
       "id": "4801728d-4b41-4695-83b5-5a97008fea5d",
       "name": "Write Pengambilan Calc",
@@ -584,7 +584,7 @@
       "typeVersion": 2,
       "position": [
         3264,
-        960
+        848
       ],
       "id": "e023bb0e-2a51-4b71-ac8d-edfa3576dd66",
       "name": "Fix Barcode Number (Rekap Harian)"
@@ -597,7 +597,7 @@
       "typeVersion": 2,
       "position": [
         4384,
-        912
+        768
       ],
       "id": "d37dc884-e3d6-4928-bd8f-990c3c07a637",
       "name": "Fix Barcode Number (Calc)"
@@ -610,7 +610,7 @@
       "typeVersion": 2,
       "position": [
         4608,
-        912
+        768
       ],
       "id": "14976a0f-d4cd-45ef-876a-81c1a42cddb4",
       "name": "Filter H Not Zero"
@@ -626,7 +626,7 @@
       "typeVersion": 4.4,
       "position": [
         5280,
-        1376
+        1152
       ],
       "id": "80fb651d-be69-486d-9eb4-eccb5997c91c",
       "name": "Read Calc + Personel",
@@ -648,7 +648,7 @@
       "typeVersion": 2,
       "position": [
         5504,
-        1472
+        1248
       ],
       "id": "4bff0517-5217-4d66-89dc-57470a8d9fab",
       "name": "Group By Personel"
@@ -661,7 +661,7 @@
       "typeVersion": 3,
       "position": [
         5728,
-        1376
+        1152
       ],
       "id": "041a45a4-3b1c-4b04-bd07-b1136bfb6394",
       "name": "Loop Personel Sheets"
@@ -678,7 +678,7 @@
       "typeVersion": 4.4,
       "position": [
         5952,
-        1296
+        1088
       ],
       "id": "3a091678-07a2-46b3-b7b0-dd264dfb1235",
       "name": "Clear Personel Sheet",
@@ -716,7 +716,7 @@
       "typeVersion": 4.4,
       "position": [
         6176,
-        1376
+        1152
       ],
       "id": "73abfd33-dff8-42d1-afe2-d8714e1acb33",
       "name": "Write Personel Sheet",
@@ -759,7 +759,7 @@
       "typeVersion": 2.3,
       "position": [
         5728,
-        1104
+        896
       ],
       "id": "36937c81-5410-4200-814d-c781e9fa1b97",
       "name": "Ada Barcode Hilang?"
@@ -772,7 +772,7 @@
       "typeVersion": 2,
       "position": [
         5504,
-        1104
+        896
       ],
       "id": "4b2f24db-9e8d-428f-b3d0-1bada9cb7b47",
       "name": "Check Missing Barcodes"
@@ -788,7 +788,7 @@
       "typeVersion": 2.2,
       "position": [
         5952,
-        1104
+        896
       ],
       "id": "c1dc362d-92b4-42ae-82eb-046f822f376e",
       "name": "Send Missing Barcode Email",
@@ -810,7 +810,7 @@
       "typeVersion": 3,
       "position": [
         1696,
-        336
+        320
       ]
     },
     {
@@ -843,7 +843,7 @@
       "typeVersion": 3,
       "position": [
         5728,
-        1616
+        1392
       ],
       "id": "7f5f28a0-2f3b-4459-9650-5ed2b04fd25b",
       "name": "Copy Template Telian",
@@ -863,7 +863,7 @@
       "typeVersion": 2,
       "position": [
         5952,
-        1616
+        1392
       ],
       "id": "2f7fc133-5df7-4a64-aa4e-88f4c2cbdeea",
       "name": "Build Telian Data"
@@ -876,7 +876,7 @@
       "typeVersion": 2,
       "position": [
         6176,
-        1616
+        1392
       ],
       "id": "dea18d0d-6b40-4240-858d-86ab4a084fd6",
       "name": "Fix Number (Telian)"
@@ -889,7 +889,7 @@
       "typeVersion": 3,
       "position": [
         6400,
-        1616
+        1392
       ],
       "id": "5d6362ab-9e22-4c0e-bfca-593639429c6a",
       "name": "Loop Telian Sheets"
@@ -906,7 +906,7 @@
       "typeVersion": 4.4,
       "position": [
         6624,
-        1056
+        848
       ],
       "id": "1896fe93-5618-4495-9780-14b2efcceed2",
       "name": "Clear Telian Sheet",
@@ -944,7 +944,7 @@
       "typeVersion": 4.4,
       "position": [
         6848,
-        1616
+        1392
       ],
       "id": "70d68f65-f0c2-45ce-a8e0-9e930d81b8e1",
       "name": "Write Telian Sheet",
@@ -1026,7 +1026,7 @@
       "typeVersion": 3,
       "position": [
         3936,
-        432
+        224
       ],
       "id": "9473b83b-9332-4534-8c6e-cc06580a53e9",
       "name": "Copy Template Penyiapan",
@@ -1062,7 +1062,7 @@
       "typeVersion": 4.4,
       "position": [
         4160,
-        432
+        224
       ],
       "id": "d86fb6a3-8f53-4659-84f8-009d4b3f70ec",
       "name": "Write A1 Penyiapan",
@@ -1087,7 +1087,7 @@
       "typeVersion": 4.4,
       "position": [
         4384,
-        432
+        224
       ],
       "id": "d04b6caa-afe7-4461-a337-85ce532ee9be",
       "name": "Read Cutoff Rekap Harian",
@@ -1109,7 +1109,7 @@
       "typeVersion": 2,
       "position": [
         4608,
-        432
+        224
       ],
       "id": "be8784b2-d0b9-47d6-9f69-458271310b2c",
       "name": "Trim Rekap Harian Data"
@@ -1126,7 +1126,7 @@
       "typeVersion": 4.4,
       "position": [
         4832,
-        336
+        128
       ],
       "id": "1932841a-1d10-4d18-9796-6c5a94fd8ba3",
       "name": "Clear Penyiapan Rekap Harian",
@@ -1164,7 +1164,7 @@
       "typeVersion": 4.4,
       "position": [
         5056,
-        336
+        128
       ],
       "id": "406c665c-3f41-46c2-a4bb-e1797da2918e",
       "name": "Write Penyiapan Rekap Harian",
@@ -1189,7 +1189,7 @@
       "typeVersion": 4.4,
       "position": [
         5280,
-        336
+        128
       ],
       "id": "63970dbc-adec-4975-8af8-3d40d34af6eb",
       "name": "Get Penyiapan Sheet Metadata",
@@ -1218,7 +1218,7 @@
       "typeVersion": 4.4,
       "position": [
         5504,
-        336
+        128
       ],
       "id": "22823666-6894-4add-b690-ea4b672168fd",
       "name": "Hide Columns E F I",
@@ -1243,7 +1243,7 @@
       "typeVersion": 4.5,
       "position": [
         5280,
-        912
+        704
       ],
       "id": "b443321e-09bb-40aa-bf02-c27246386455",
       "name": "Read Pengambilan Calc For Penerimaan",
@@ -1268,7 +1268,7 @@
       "typeVersion": 4.5,
       "position": [
         5504,
-        912
+        704
       ],
       "id": "ee30597a-5637-41cb-9a92-145564460580",
       "name": "Find Last Row Penerimaan Barang",
@@ -1290,7 +1290,7 @@
       "typeVersion": 2,
       "position": [
         5728,
-        912
+        704
       ],
       "id": "dcb51bbc-335a-42a4-893c-42b1156f225d",
       "name": "Build Penerimaan Rows"
@@ -1319,7 +1319,7 @@
       "typeVersion": 4.5,
       "position": [
         5952,
-        912
+        704
       ],
       "id": "dae385b3-c1cf-44b5-882b-d317e02b2c85",
       "name": "Write Penerimaan Barang",
@@ -1344,7 +1344,7 @@
       "typeVersion": 4.5,
       "position": [
         5280,
-        720
+        512
       ],
       "id": "3361eae7-644e-462b-8303-b4060a30860e",
       "name": "Find Last Row Penjualan",
@@ -1366,7 +1366,7 @@
       "typeVersion": 2,
       "position": [
         5504,
-        720
+        512
       ],
       "id": "27ba1a7e-9950-4b6a-889e-76fc511d7c21",
       "name": "Build Penjualan Rows"
@@ -1395,7 +1395,7 @@
       "typeVersion": 4.5,
       "position": [
         5728,
-        720
+        512
       ],
       "id": "6a520d4e-1ac9-4b8e-be20-9843ea93b267",
       "name": "Write Penjualan",
@@ -1417,7 +1417,7 @@
       "typeVersion": 2,
       "position": [
         4832,
-        528
+        320
       ],
       "id": "db358493-1656-41a4-ba60-0db4ef50dc2f",
       "name": "Check NA Items"
@@ -1451,7 +1451,7 @@
       "typeVersion": 2.3,
       "position": [
         5056,
-        528
+        320
       ],
       "id": "d800744a-5ee2-4cae-a160-7ac4bdb026f5",
       "name": "Ada Item NA?"
@@ -1467,7 +1467,7 @@
       "typeVersion": 2.2,
       "position": [
         5280,
-        528
+        320
       ],
       "id": "f02f85e9-e600-4c3b-9679-b5c577afaeaa",
       "name": "Send NA Notification Email",
@@ -1498,7 +1498,7 @@
       "typeVersion": 3,
       "position": [
         -96,
-        240
+        224
       ],
       "id": "8d087e70-966c-418b-8609-e2daeb11e91d",
       "name": "Search Cutoff Ready File",
@@ -1520,7 +1520,7 @@
       "typeVersion": 2,
       "position": [
         128,
-        240
+        224
       ],
       "id": "33a77a58-ace0-4880-96a1-d4c10bdad42a",
       "name": "Reattach Binary For Compression"
@@ -1554,7 +1554,7 @@
       "typeVersion": 2.3,
       "position": [
         3040,
-        576
+        560
       ],
       "id": "4af388c2-e6e2-49c2-b31f-b499d27315ac",
       "name": "Ada PC Tidak Terdaftar?"
@@ -1570,7 +1570,7 @@
       "typeVersion": 2.2,
       "position": [
         3264,
-        576
+        560
       ],
       "id": "ccf69af3-f36f-4e2f-8b17-a8af9aa46088",
       "name": "Send Missing PC Email",
@@ -1606,7 +1606,7 @@
       "typeVersion": 4.5,
       "position": [
         352,
-        144
+        128
       ],
       "id": "34a0c63e-f47c-4b90-8efd-624bbd437289",
       "name": "Set Lock Running",
@@ -1644,7 +1644,7 @@
       "typeVersion": 4.5,
       "position": [
         3936,
-        1104
+        1632
       ],
       "id": "e2609a22-0f1f-40b8-9090-31f33b4a712e",
       "name": "Set Active Cutoff",
@@ -1688,7 +1688,7 @@
       "typeVersion": 3,
       "position": [
         5728,
-        336
+        128
       ],
       "id": "cf5fbe27-e693-421e-901e-89d48bef17d4",
       "name": "Copy Template Telian Penyiapan",
@@ -1710,7 +1710,7 @@
       "typeVersion": 4.5,
       "position": [
         5952,
-        336
+        128
       ],
       "id": "5aec56ca-93f0-4113-a3a4-58c58171c4d1",
       "name": "Read Penyiapan A1",
@@ -1735,7 +1735,7 @@
       "typeVersion": 4.5,
       "position": [
         6176,
-        336
+        128
       ],
       "id": "95c27854-78e8-4a54-9900-11807ea92b1d",
       "name": "Read Penyiapan Data",
@@ -1757,7 +1757,7 @@
       "typeVersion": 2,
       "position": [
         6400,
-        336
+        128
       ],
       "id": "26caea0c-b660-4690-a4c9-9c356b553777",
       "name": "Trim And Sort Penyiapan Data"
@@ -1786,7 +1786,7 @@
       "typeVersion": 4.5,
       "position": [
         6624,
-        336
+        128
       ],
       "id": "8f4199d1-002b-47f1-b599-6d8c27e20bff",
       "name": "Write Telian Tanggal",
@@ -1812,7 +1812,7 @@
       "typeVersion": 4.5,
       "position": [
         6848,
-        336
+        128
       ],
       "id": "baa1caaf-8317-4e43-8dd9-8028248c7991",
       "name": "Clear Telian Rekap Harian",
@@ -1850,7 +1850,7 @@
       "typeVersion": 4.5,
       "position": [
         7072,
-        336
+        128
       ],
       "id": "8d3ed145-07bb-4273-9391-45e05de103f6",
       "name": "Write Telian Rekap Harian",
@@ -1875,7 +1875,7 @@
       "typeVersion": 4.5,
       "position": [
         -1216,
-        336
+        320
       ],
       "id": "aa099c0d-330f-484f-9c3b-9d08793e9d91",
       "name": "Read Processed Attachments",
@@ -1897,7 +1897,7 @@
       "typeVersion": 2,
       "position": [
         -992,
-        336
+        320
       ],
       "id": "7749765d-2994-47a3-9a67-45bb30d19465",
       "name": "Validate Email Attachment"
@@ -1931,7 +1931,7 @@
       "typeVersion": 2.3,
       "position": [
         -768,
-        336
+        320
       ],
       "id": "9f23e7cd-3f95-47dd-9bba-8191765aa2b2",
       "name": "Attachment Valid?"
@@ -1964,7 +1964,7 @@
       "typeVersion": 4.5,
       "position": [
         4384,
-        1104
+        1632
       ],
       "id": "932ed385-8636-4c1a-bb52-e9e0de2a2303",
       "name": "Log Processed Attachment",
@@ -1986,7 +1986,7 @@
       "typeVersion": 2.2,
       "position": [
         -544,
-        432
+        416
       ],
       "id": "5c586582-76f1-480b-9fc5-205636f69a70",
       "name": "Send Duplicate Attachment Email",
@@ -2010,7 +2010,7 @@
       "typeVersion": 2.2,
       "position": [
         6624,
-        1300
+        1632
       ],
       "id": "ceebe093-ab8e-4956-8510-5fce1f267107",
       "name": "Send Completion Email",
@@ -2051,7 +2051,7 @@
       "typeVersion": 1.3,
       "position": [
         -1664,
-        336
+        320
       ]
     },
     {
@@ -2062,7 +2062,7 @@
         "filters": {
           "q": "'subject:\"REKAP BARANG\"'",
           "readStatus": "both",
-          "sender": "lumintusubur3@gmail.com"
+          "sender": "testerwhsl@gmail.com"
         },
         "options": {
           "dataPropertyAttachmentsPrefixName": "attachment_",
@@ -2075,7 +2075,7 @@
       "typeVersion": 2.2,
       "position": [
         -1440,
-        336
+        320
       ],
       "webhookId": "33f2da38-de28-4bd7-9ad4-1485e0441645",
       "retryOnFail": true,
@@ -2279,7 +2279,7 @@
       "typeVersion": 4.5,
       "position": [
         4160,
-        1104
+        1632
       ],
       "credentials": {
         "googleSheetsOAuth2Api": {
@@ -2301,7 +2301,7 @@
       "typeVersion": 4.5,
       "position": [
         -544,
-        240
+        224
       ],
       "retryOnFail": true,
       "maxTries": 3,
@@ -2323,7 +2323,7 @@
       "typeVersion": 2,
       "position": [
         -320,
-        240
+        224
       ]
     },
     {
@@ -2373,7 +2373,7 @@
       "typeVersion": 2.2,
       "position": [
         3040,
-        1056
+        1040
       ],
       "webhookId": "dc04e29b-dc60-4fe4-b76a-3af30f51365f",
       "credentials": {
@@ -2393,7 +2393,7 @@
       "typeVersion": 2,
       "position": [
         5952,
-        720
+        512
       ]
     },
     {
@@ -2427,7 +2427,7 @@
       "typeVersion": 2.3,
       "position": [
         6176,
-        912
+        512
       ]
     },
     {
@@ -2443,7 +2443,7 @@
       "typeVersion": 2.2,
       "position": [
         6400,
-        912
+        512
       ],
       "webhookId": "4af9dc20-b1cf-4b82-9844-3aeecbc89c0e",
       "credentials": {
@@ -2454,14 +2454,6 @@
       }
     },
     {
-      "id": "e29c5b5a-39a9-482e-a033-183722685f07",
-      "name": "Download Pengambilan XLSX",
-      "type": "n8n-nodes-base.googleDrive",
-      "typeVersion": 3,
-      "position": [
-        4608,
-        1300
-      ],
       "parameters": {
         "operation": "download",
         "fileId": {
@@ -2478,6 +2470,14 @@
           }
         }
       },
+      "id": "e29c5b5a-39a9-482e-a033-183722685f07",
+      "name": "Download Pengambilan XLSX",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        4608,
+        1632
+      ],
       "retryOnFail": true,
       "maxTries": 3,
       "waitBetweenTries": 5000,
@@ -2489,16 +2489,7 @@
       }
     },
     {
-      "id": "eac52da9-1e2e-441b-89f6-16cb5d48cfac",
-      "name": "Upload Pengambilan XLSX",
-      "type": "n8n-nodes-base.googleDrive",
-      "typeVersion": 3,
-      "position": [
-        4832,
-        1300
-      ],
       "parameters": {
-        "inputDataFieldName": "data",
         "name": "={{ 'Pengambilan ' + $('Gmail Trigger').first().binary.attachment_0.fileName.replace('.zip', '') + '.xlsx' }}",
         "driveId": {
           "__rl": true,
@@ -2512,6 +2503,14 @@
         },
         "options": {}
       },
+      "id": "eac52da9-1e2e-441b-89f6-16cb5d48cfac",
+      "name": "Upload Pengambilan XLSX",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        4832,
+        1632
+      ],
       "credentials": {
         "googleDriveOAuth2Api": {
           "id": "GE0qJ3jLbNoaRYmr",
@@ -2520,14 +2519,6 @@
       }
     },
     {
-      "id": "45bc642d-3b8f-452a-ae75-64fc76d58a4e",
-      "name": "Trash Pengambilan Sheet",
-      "type": "n8n-nodes-base.googleDrive",
-      "typeVersion": 3,
-      "position": [
-        5056,
-        1300
-      ],
       "parameters": {
         "operation": "deleteFile",
         "fileId": {
@@ -2537,6 +2528,14 @@
         },
         "options": {}
       },
+      "id": "45bc642d-3b8f-452a-ae75-64fc76d58a4e",
+      "name": "Trash Pengambilan Sheet",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        5056,
+        1632
+      ],
       "retryOnFail": true,
       "maxTries": 3,
       "waitBetweenTries": 5000,
@@ -2548,14 +2547,6 @@
       }
     },
     {
-      "id": "3bbbfbd5-2102-4dec-ac76-454b16286670",
-      "name": "Download Penyiapan XLSX",
-      "type": "n8n-nodes-base.googleDrive",
-      "typeVersion": 3,
-      "position": [
-        5280,
-        1300
-      ],
       "parameters": {
         "operation": "download",
         "fileId": {
@@ -2572,6 +2563,14 @@
           }
         }
       },
+      "id": "3bbbfbd5-2102-4dec-ac76-454b16286670",
+      "name": "Download Penyiapan XLSX",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        5280,
+        1632
+      ],
       "retryOnFail": true,
       "maxTries": 3,
       "waitBetweenTries": 5000,
@@ -2583,16 +2582,7 @@
       }
     },
     {
-      "id": "5aa4cdaf-d5b8-47be-9b54-f7e774cd6dc9",
-      "name": "Upload Penyiapan XLSX",
-      "type": "n8n-nodes-base.googleDrive",
-      "typeVersion": 3,
-      "position": [
-        5504,
-        1300
-      ],
       "parameters": {
-        "inputDataFieldName": "data",
         "name": "={{ 'Penyiapan ' + $('Gmail Trigger').first().binary.attachment_0.fileName.replace('.zip', '') + '.xlsx' }}",
         "driveId": {
           "__rl": true,
@@ -2606,6 +2596,14 @@
         },
         "options": {}
       },
+      "id": "5aa4cdaf-d5b8-47be-9b54-f7e774cd6dc9",
+      "name": "Upload Penyiapan XLSX",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        5504,
+        1632
+      ],
       "credentials": {
         "googleDriveOAuth2Api": {
           "id": "GE0qJ3jLbNoaRYmr",
@@ -2614,14 +2612,6 @@
       }
     },
     {
-      "id": "f3fdcfbe-f9f7-43fc-a8ad-fe389240deeb",
-      "name": "Trash Penyiapan Sheet",
-      "type": "n8n-nodes-base.googleDrive",
-      "typeVersion": 3,
-      "position": [
-        5728,
-        1300
-      ],
       "parameters": {
         "operation": "deleteFile",
         "fileId": {
@@ -2631,6 +2621,14 @@
         },
         "options": {}
       },
+      "id": "f3fdcfbe-f9f7-43fc-a8ad-fe389240deeb",
+      "name": "Trash Penyiapan Sheet",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        5728,
+        1632
+      ],
       "retryOnFail": true,
       "maxTries": 3,
       "waitBetweenTries": 5000,
@@ -2642,14 +2640,6 @@
       }
     },
     {
-      "id": "dc32d6e6-c65b-44c9-b6f1-b8727ef109c2",
-      "name": "Download Telian Penyiapan XLSX",
-      "type": "n8n-nodes-base.googleDrive",
-      "typeVersion": 3,
-      "position": [
-        5952,
-        1300
-      ],
       "parameters": {
         "operation": "download",
         "fileId": {
@@ -2666,6 +2656,14 @@
           }
         }
       },
+      "id": "dc32d6e6-c65b-44c9-b6f1-b8727ef109c2",
+      "name": "Download Telian Penyiapan XLSX",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        5952,
+        1632
+      ],
       "retryOnFail": true,
       "maxTries": 3,
       "waitBetweenTries": 5000,
@@ -2677,16 +2675,7 @@
       }
     },
     {
-      "id": "306e39c3-68c9-408f-90c8-47bc55a39369",
-      "name": "Upload Telian Penyiapan XLSX",
-      "type": "n8n-nodes-base.googleDrive",
-      "typeVersion": 3,
-      "position": [
-        6176,
-        1300
-      ],
       "parameters": {
-        "inputDataFieldName": "data",
         "name": "={{ 'Telian Penyiapan ' + $('Gmail Trigger').first().binary.attachment_0.fileName.replace('.zip', '') + '.xlsx' }}",
         "driveId": {
           "__rl": true,
@@ -2700,6 +2689,14 @@
         },
         "options": {}
       },
+      "id": "306e39c3-68c9-408f-90c8-47bc55a39369",
+      "name": "Upload Telian Penyiapan XLSX",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        6176,
+        1632
+      ],
       "credentials": {
         "googleDriveOAuth2Api": {
           "id": "GE0qJ3jLbNoaRYmr",
@@ -2708,14 +2705,6 @@
       }
     },
     {
-      "id": "4301070d-77ac-4bb4-bd85-ab7c851e23fd",
-      "name": "Trash Telian Penyiapan Sheet",
-      "type": "n8n-nodes-base.googleDrive",
-      "typeVersion": 3,
-      "position": [
-        6400,
-        1300
-      ],
       "parameters": {
         "operation": "deleteFile",
         "fileId": {
@@ -2725,6 +2714,14 @@
         },
         "options": {}
       },
+      "id": "4301070d-77ac-4bb4-bd85-ab7c851e23fd",
+      "name": "Trash Telian Penyiapan Sheet",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        6400,
+        1632
+      ],
       "retryOnFail": true,
       "maxTries": 3,
       "waitBetweenTries": 5000,
@@ -2732,6 +2729,44 @@
         "googleDriveOAuth2Api": {
           "id": "GE0qJ3jLbNoaRYmr",
           "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "id": "43f45951-0785-4749-9558-7402d059d807",
+      "name": "Set Laporan Kirim Flag",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        6848,
+        1632
+      ],
+      "parameters": {
+        "method": "PUT",
+        "url": "https://sheets.googleapis.com/v4/spreadsheets/1N3I45NKlt0EF88OhnpdZ6XY0rkHzBLMwUIHGgALTfHY/values/LaporanStokopname!B1",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "valueInputOption",
+              "value": "RAW"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ values: [[ 'Kirim' ]] }) }}",
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "jf4LEtBwHwtJwj37",
+          "name": "Google Sheets account"
         }
       }
     }
@@ -3842,6 +3877,17 @@
           }
         ]
       ]
+    },
+    "Send Completion Email": {
+      "main": [
+        [
+          {
+            "node": "Set Laporan Kirim Flag",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": false,
@@ -3854,7 +3900,7 @@
     "callerPolicy": "workflowsFromSameOwner",
     "errorWorkflow": "kqzx1fd1JyikkFAX"
   },
-  "versionId": "01c9679f-d3c2-4259-99f3-72574ef592c0",
+  "versionId": "8a08ed2b-173d-4c09-a150-171789daa31b",
   "meta": {
     "templateCredsSetupCompleted": true,
     "aiBuilderAssisted": true,
